@@ -2,6 +2,29 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Source structure
+
+- `src/App.js` and `src/App.css`: page layout and styles.
+- `src/components/ShortenerForm.js` and `ShortenerForm.css`: form, result, and copy interaction.
+- `src/services/urlService.js`: backend configuration and URL-shortening request.
+- `src/App.test.js`: frontend behavior tests.
+
+## Backend configuration
+
+The page sends `POST /` to the backend and builds the short link from its `id`
+response. For local development it defaults to `http://localhost:8001`. To use
+another backend, create `.env.local` in the frontend directory:
+
+```env
+REACT_APP_API_URL=https://your-service.onrender.com
+```
+
+Set `REACT_APP_API_URL` in the frontend hosting provider's environment settings
+for production; it is required for production builds. Use the backend's origin
+without a path. Create React App embeds this value at build time, so restart the
+development server or rebuild and redeploy after changing it. The backend's
+`CORS_ORIGIN`, if set, must match the frontend's origin.
+
 ## Available Scripts
 
 In the project directory, you can run:

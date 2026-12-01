@@ -29,7 +29,8 @@ function ShortenerForm() {
 
     setLoading(true);
     try {
-      setShortUrl(await shortenUrl(input));
+      const id = await shortenUrl(input);
+      setShortUrl(`${window.location.origin}/${id}`);
     } catch (requestError) {
       setError(requestError.message || 'Unable to reach the backend. Please try again.');
     } finally {

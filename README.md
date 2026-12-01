@@ -11,8 +11,9 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Backend configuration
 
-The page sends `POST /` to the backend and builds the short link from its `id`
-response. For local development it defaults to `http://localhost:8001`. To use
+The page sends `POST /` to the backend and builds the short link using the
+frontend's origin and the returned `id`. For local development the backend
+defaults to `http://localhost:8001`. To use
 another backend, create `.env.local` in the frontend directory:
 
 ```env
@@ -24,6 +25,12 @@ for production; it is required for production builds. Use the backend's origin
 without a path. Create React App embeds this value at build time, so restart the
 development server or rebuild and redeploy after changing it. The backend's
 `CORS_ORIGIN`, if set, must match the frontend's origin.
+
+On Netlify, `public/_redirects` forwards short-link paths to the Render backend,
+which records the visit and redirects to the original URL. If the backend URL
+changes, update both `REACT_APP_API_URL` and `public/_redirects`, then redeploy.
+The Create React App development server does not apply Netlify redirect rules,
+so frontend-origin short links only redirect when hosted on Netlify.
 
 ## Available Scripts
 

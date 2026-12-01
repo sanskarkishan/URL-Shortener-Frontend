@@ -40,5 +40,5 @@ export async function shortenUrl(url) {
   if (!data || typeof data.id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(data.id)) {
     throw new Error('The server response did not contain a valid short ID.');
   }
-  return `${apiUrl}/${data.id}`;
+  return data.id;
 }

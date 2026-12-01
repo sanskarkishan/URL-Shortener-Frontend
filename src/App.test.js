@@ -28,7 +28,7 @@ function submitUrl(value) {
   fireEvent.click(screen.getByRole('button', { name: /shorten url/i }));
 }
 
-test('posts the URL and copies the resulting backend link', async () => {
+test('posts the URL and copies a link using the frontend origin', async () => {
   global.fetch = jest.fn().mockResolvedValue({
     ok: true,
     json: async () => ({ id: 'SQzpAECJ' }),
@@ -39,8 +39,9 @@ test('posts the URL and copies the resulting backend link', async () => {
 
   submitUrl('https://sanskar-07.netlify.app/');
 
-  const result = await screen.findByRole('link', { name: 'https://shortener.example/SQzpAECJ' });
-  expect(result).toHaveAttribute('href', 'https://shortener.example/SQzpAECJ');
+  const shortUrl = `${window.location.origin}/SQzpAECJ`;
+  const result = await screen.findByRole('link', { name: shortUrl });
+  expect(result).toHaveAttribute('href', shortUrl);
   expect(global.fetch).toHaveBeenCalledWith('https://shortener.example/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -48,7 +49,7 @@ test('posts the URL and copies the resulting backend link', async () => {
   });
   fireEvent.click(screen.getByRole('button', { name: /copy link/i }));
   expect(await screen.findByRole('status')).toHaveTextContent('Copied to clipboard!');
-  expect(writeText).toHaveBeenCalledWith('https://shortener.example/SQzpAECJ');
+  expect(writeText).toHaveBeenCalledWith(shortUrl);
 });
 
 test('rejects invalid URLs without making a request', () => {
